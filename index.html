@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魏雨菲 | 计算机应用技术 · AI 应用开发方向</title>
+<meta name="description" content="魏雨菲的个人主页，25 计应二班。内置可交互终端、学习博客与本地 AI 问答助手。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a25;
+  --accent-cyan: #00f5ff;
+  --accent-magenta: #ff00aa;
+  --accent-purple: #8b5cf6;
+  --accent-blue: #3b82f6;
+  --text-primary: #e8e8ec;
+  --text-secondary: #9090a0;
+  --text-muted: #606070;
+  --glow-cyan: 0 0 20px rgba(0, 245, 255, 0.35), 0 0 40px rgba(0, 245, 255, 0.15);
+  --glow-magenta: 0 0 20px rgba(255, 0, 170, 0.35), 0 0 40px rgba(255, 0, 170, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection { background: var(--accent-cyan); color: var(--bg-primary); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-magenta));
+  border-radius: 4px;
+}
+
+#particles-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+.grid-overlay {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 1; pointer-events: none;
+}
+
+.cursor {
+  width: 22px; height: 22px;
+  border: 2px solid var(--accent-cyan);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999;
+  transition: width .2s ease, height .2s ease, border-color .3s ease, background .3s ease;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 5px; height: 5px;
+  background: var(--accent-magenta);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cursor.hover {
+  width: 46px; height: 46px;
+  border-color: var(--accent-magenta);
+  background: rgba(255, 0, 170, 0.08);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor, .cursor-dot { display: none; }
+  body { cursor: auto; }
+}
+
+.main-container { position: relative; z-index: 10; }
+
+/* ============ 导航 ============ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 18px 60px;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 1000;
+  background: linear-gradient(180deg, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.4) 70%, transparent 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background .3s ease, padding .3s ease;
+}
+
+nav.scrolled {
+  padding: 12px 60px;
+  background: rgba(10, 10, 15, 0.92);
+  border-bottom: 1px solid rgba(0, 245, 255, 0.08);
+}
+
+.logo {
+  font-family: 'Orbitron', 'Bahnschrift', 'Arial Black', sans-serif;
+  font-size: 24px; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 4px;
+  text-decoration: none;
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.45)); }
+  50% { filter: drop-shadow(0 0 18px rgba(255, 0, 170, 0.45)); }
+}
+
+.nav-links { display: flex; gap: 30px; list-style: none; }
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 15px; font-weight: 500;
+  letter-spacing: 2px;
+  position: relative;
+  padding: 4px 0;
+  transition: color .3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  transition: width .3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--accent-cyan); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  background: none; border: none;
+  cursor: pointer;
+  width: 34px; height: 26px;
+  position: relative; z-index: 1002;
+}
+
+.nav-toggle span {
+  display: block; position: absolute; left: 0;
+  width: 100%; height: 2px;
+  background: var(--accent-cyan);
+  transition: transform .3s ease, opacity .3s ease, top .3s ease;
+}
+
+.nav-toggle span:nth-child(1) { top: 2px; }
+.nav-toggle span:nth-child(2) { top: 12px; }
+.nav-toggle span:nth-child(3) { top: 22px; }
+.nav-toggle.open span:nth-child(1) { top: 12px; transform: rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { top: 12px; transform: rotate(-45deg); }
+
+/* ============ Hero ============ */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 130px 60px 70px;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 1240px; width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px;
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  background: rgba(0, 245, 255, 0.05);
+  border-radius: 100px;
+  font-size: 14px; letter-spacing: 2px;
+  color: var(--accent-cyan);
+  margin-bottom: 28px;
+}
+
+.status-dot {
+  width: 8px; height: 8px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-cyan);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+.hero-title {
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 22px;
+  letter-spacing: 2px;
+}
+
+.hero-title .line1 {
+  font-size: .45em;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 6px;
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff 20%, var(--accent-cyan) 60%, var(--accent-magenta) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px rgba(0, 245, 255, 0.25);
+}
+
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+  width: 100%;
+  -webkit-text-fill-color: initial;
+  background: none;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--accent-cyan);
+  clip-path: inset(0 0 58% 0);
+  animation: glitchTop 3.4s infinite linear alternate-reverse;
+  opacity: .65;
+}
+
+.glitch::after {
+  color: var(--accent-magenta);
+  clip-path: inset(58% 0 0 0);
+  animation: glitchBottom 2.8s infinite linear alternate-reverse;
+  opacity: .65;
+}
+
+@keyframes glitchTop {
+  0%, 88%, 100% { transform: translate(0, 0); }
+  90% { transform: translate(-3px, -2px); }
+  92% { transform: translate(3px, -1px); }
+  94% { transform: translate(-2px, -3px); }
+  96% { transform: translate(2px, 1px); }
+}
+
+@keyframes glitchBottom {
+  0%, 87%, 100% { transform: translate(0, 0); }
+  89% { transform: translate(3px, 2px); }
+  91% { transform: translate(-3px, 1px); }
+  93% { transform: translate(2px, 3px); }
+  95% { transform: translate(-2px, -1px); }
+}
+
+.hero-subtitle {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: clamp(15px, 1.5vw, 19px);
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+  min-height: 30px;
+  letter-spacing: 1px;
+}
+
+.typewriter { color: var(--accent-cyan); }
+
+.caret {
+  display: inline-block;
+  width: 2px; height: 1.05em;
+  background: var(--accent-magenta);
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  box-shadow: 0 0 8px var(--accent-magenta);
+  animation: caretBlink 1s step-end infinite;
+}
+
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.hero-desc strong { color: var(--text-primary); font-weight: 600; }
+
+.hero-buttons { display: flex; gap: 16px; margin-bottom: 44px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 32px;
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  font-size: 15px; font-weight: 600;
+  letter-spacing: 3px;
+  text-decoration: none;
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color .3s ease, box-shadow .3s ease, transform .3s ease;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  transform: translateX(-101%);
+  transition: transform .35s ease;
+  z-index: -1;
+}
+
+.btn:hover { color: var(--bg-primary); box-shadow: var(--glow-cyan); transform: translateY(-2px); }
+.btn:hover::before { transform: translateX(0); }
+
+.btn-secondary { border-color: var(--accent-magenta); color: var(--accent-magenta); }
+.btn-secondary::before { background: linear-gradient(135deg, var(--accent-magenta), var(--accent-purple)); }
+.btn-secondary:hover { box-shadow: var(--glow-magenta); }
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
+}
+.btn-ghost::before { background: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.05)); }
+.btn-ghost:hover { color: var(--text-primary); box-shadow: none; }
+
+.stats-bar { display: flex; gap: 44px; }
+
+.stat-item { position: relative; }
+
+.stat-item + .stat-item::before {
+  content: '';
+  position: absolute; left: -22px; top: 10%;
+  width: 1px; height: 80%;
+  background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.3), transparent);
+}
+
+.stat-number {
+  font-family: 'Orbitron', 'Bahnschrift', 'Arial Black', sans-serif;
+  font-size: 38px; font-weight: 900;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+/* ============ 终端 ============ */
+.terminal-wrap { position: relative; }
+
+.terminal-wrap::before {
+  content: '';
+  position: absolute; inset: -12px;
+  border: 1px dashed rgba(255, 0, 170, 0.35);
+  pointer-events: none;
+  animation: framePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes framePulse {
+  0%, 100% { opacity: .45; box-shadow: 0 0 0 rgba(255, 0, 170, 0); }
+  50% { opacity: .9; box-shadow: 0 0 24px rgba(255, 0, 170, 0.18); }
+}
+
+.terminal {
+  position: relative;
+  background: rgba(9, 12, 18, 0.94);
+  border: 1px solid rgba(0, 245, 255, 0.28);
+  box-shadow: 0 0 50px rgba(0, 245, 255, 0.1), inset 0 0 40px rgba(0, 245, 255, 0.03);
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.terminal-dots { display: flex; gap: 6px; }
+
+.terminal-dots i {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+
+.terminal-dots i:nth-child(1) { background: #ff5f56; }
+.terminal-dots i:nth-child(2) { background: #ffbd2e; }
+.terminal-dots i:nth-child(3) { background: #27c93f; }
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.terminal-status {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 10px;
+  color: #7ef7c1;
+  letter-spacing: 2px;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 18px 16px;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.85;
+  overflow-y: auto;
+  max-height: 330px;
+  cursor: text;
+}
+
+.terminal-body::-webkit-scrollbar { width: 4px; }
+.terminal-body::-webkit-scrollbar-thumb { background: rgba(0, 245, 255, 0.25); }
+
+.t-line { margin-bottom: 9px; white-space: pre-wrap; word-break: break-word; color: #b8b8c8; }
+.t-prompt { color: var(--accent-magenta); }
+.t-cmd { color: var(--accent-cyan); }
+.t-ok { color: #7ef7c1; }
+.t-dim { color: #6a6a7a; }
+.t-warn { color: #ffbd2e; }
+
+.terminal-input-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 245, 255, 0.12);
+  background: rgba(0, 245, 255, 0.02);
+}
+
+.terminal-input-row .prompt-sign {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  color: var(--accent-magenta);
+}
+
+#terminalInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 12.5px;
+  caret-color: var(--accent-cyan);
+}
+
+#terminalInput::placeholder { color: #4c4c5c; }
+#terminalInput:disabled { opacity: .4; }
+
+.scroll-hint {
+  position: absolute;
+  left: 50%; bottom: 22px;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px; letter-spacing: 3px;
+  animation: floatY 2.4s ease-in-out infinite;
+}
+
+.mouse {
+  width: 22px; height: 34px;
+  border: 1px solid rgba(0, 245, 255, 0.4);
+  border-radius: 12px;
+  display: flex; justify-content: center;
+  padding-top: 6px;
+}
+
+.wheel {
+  width: 3px; height: 7px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+  animation: wheelMove 1.6s ease-in-out infinite;
+}
+
+@keyframes wheelMove {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: .2; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
+/* ============ 通用板块 ============ */
+.section {
+  padding: 100px 60px;
+  max-width: 1240px;
+  margin: 0 auto;
+  scroll-margin-top: 80px;
+}
+
+.section-header { text-align: center; margin-bottom: 58px; }
+
+.section-tag {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  color: var(--accent-cyan);
+  letter-spacing: 4px;
+  display: inline-block;
+  margin-bottom: 14px;
+  opacity: .85;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.section-title .hl {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  letter-spacing: 2px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ============ 技能 ============ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.skill-card {
+  background: rgba(18, 18, 26, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 245, 255, 0.4);
+  box-shadow: 0 18px 40px rgba(0, 245, 255, 0.08);
+}
+
+.skill-card:hover::before { opacity: 1; }
+
+.skill-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.skill-icon { font-size: 22px; line-height: 1; }
+.skill-head h3 { font-size: 16.5px; font-weight: 600; letter-spacing: 1px; flex: 1; }
+.skill-pct {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13.5px;
+  color: var(--accent-cyan);
+}
+
+.skill-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  box-shadow: 0 0 12px rgba(0, 245, 255, 0.55);
+  transition: width 1.2s cubic-bezier(.22, .61, .36, 1);
+}
+
+.skill-note { color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+
+/* ============ 项目 ============ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  position: relative;
+  background: rgba(18, 18, 26, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+  padding: 30px 26px;
+  overflow: hidden;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.project-card .num {
+  position: absolute;
+  right: 16px; top: 4px;
+  font-family: 'Orbitron', 'Bahnschrift', 'Arial Black', sans-serif;
+  font-size: 62px;
+  font-weight: 900;
+  color: rgba(0, 245, 255, 0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 245, 255, 0.4);
+  box-shadow: 0 18px 44px rgba(0, 245, 255, 0.08);
+}
+
+.project-status {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 11px;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  padding: 4px 12px;
+  margin-bottom: 18px;
+}
+
+.project-status.purple { color: #b794f6; border-color: rgba(139, 92, 246, 0.35); }
+.project-status.pink { color: var(--accent-magenta); border-color: rgba(255, 0, 170, 0.3); }
+
+.project-card h3 { font-size: 19px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+.project-card p { color: var(--text-muted); font-size: 13.5px; line-height: 1.8; margin-bottom: 20px; min-height: 72px; }
+
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.project-tags span {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 10px;
+  letter-spacing: .5px;
+}
+
+/* ============ 博客 ============ */
+.blog-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 18px; flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.blog-filters { display: flex; gap: 9px; flex-wrap: wrap; }
+
+.filter-chip {
+  padding: 7px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.filter-chip:hover { border-color: rgba(0, 245, 255, 0.4); color: var(--accent-cyan); }
+
+.filter-chip.active {
+  color: #041018;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.blog-search {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  background: rgba(18, 18, 26, 0.8);
+  padding: 8px 14px;
+}
+
+.blog-search svg { flex-shrink: 0; opacity: .55; }
+
+.blog-search input {
+  background: none; border: none; outline: none;
+  color: var(--text-primary);
+  width: 190px;
+  font-size: 12.5px;
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+}
+
+.blog-search input::placeholder { color: var(--text-muted); }
+
+.blog-count {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.blog-card {
+  background: rgba(18, 18, 26, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  cursor: pointer;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 245, 255, 0.38);
+  box-shadow: 0 16px 38px rgba(0, 245, 255, 0.07);
+}
+
+.blog-cover {
+  height: 118px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0, 245, 255, 0.14), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(255, 0, 170, 0.12), transparent 55%),
+    rgba(13, 13, 20, 0.9);
+}
+
+.blog-cover .emoji {
+  font-size: 40px;
+  filter: drop-shadow(0 0 14px rgba(0, 245, 255, 0.35));
+  transition: transform .35s ease;
+}
+
+.blog-card:hover .blog-cover .emoji { transform: scale(1.12) rotate(-4deg); }
+
+.blog-date {
+  position: absolute; right: 12px; top: 12px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  background: rgba(10, 10, 15, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+}
+
+.blog-body { padding: 20px 22px 18px; display: flex; flex-direction: column; flex: 1; }
+
+.blog-title { font-size: 16.5px; font-weight: 700; line-height: 1.5; margin-bottom: 9px; letter-spacing: .5px; }
+
+.blog-excerpt {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 14px;
+}
+
+.blog-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.blog-tag {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 10px;
+  border: 1px solid rgba(0, 245, 255, 0.16);
+  color: var(--text-secondary);
+  padding: 2px 8px;
+}
+
+.blog-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 13px;
+}
+
+.blog-read-time {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: .5px;
+}
+
+.blog-actions { display: flex; gap: 10px; }
+
+.link-btn {
+  background: none; border: none;
+  color: var(--accent-cyan);
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  padding: 2px;
+  transition: text-shadow .25s ease, color .25s ease;
+}
+
+.link-btn:hover { text-shadow: 0 0 10px rgba(0, 245, 255, 0.8); }
+.link-btn.ai { color: var(--accent-magenta); }
+.link-btn.ai:hover { text-shadow: 0 0 10px rgba(255, 0, 170, 0.8); }
+
+.blog-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 46px 0;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+/* ============ 文章弹窗 ============ */
+.article-overlay {
+  position: fixed; inset: 0;
+  background: rgba(4, 4, 8, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 3000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.article-overlay.open { opacity: 1; pointer-events: auto; }
+
+.article-modal {
+  background: #0f0f16;
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 50px rgba(0, 245, 255, 0.07);
+  max-width: 780px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 40px 46px;
+  position: relative;
+  transform: translateY(18px);
+  transition: transform .3s ease;
+}
+
+.article-overlay.open .article-modal { transform: translateY(0); }
+
+.article-close {
+  position: absolute; top: 12px; right: 14px;
+  width: 36px; height: 36px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.article-close:hover { color: var(--accent-magenta); border-color: rgba(255, 0, 170, 0.5); }
+
+.article-kicker {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.article-title { font-size: clamp(23px, 3vw, 30px); font-weight: 900; line-height: 1.4; margin-bottom: 14px; }
+
+.article-meta {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ai-summary {
+  border: 1px solid rgba(255, 0, 170, 0.26);
+  background: rgba(255, 0, 170, 0.045);
+  padding: 18px 20px;
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.ai-summary .label {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--accent-magenta);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.ai-summary p { color: var(--text-secondary); font-size: 13.5px; line-height: 1.8; }
+
+.ai-summary.flash { animation: summaryFlash 1.2s ease; }
+
+@keyframes summaryFlash {
+  0% { box-shadow: 0 0 0 rgba(255, 0, 170, 0); }
+  30% { box-shadow: 0 0 26px rgba(255, 0, 170, 0.35); border-color: rgba(255, 0, 170, 0.7); }
+  100% { box-shadow: 0 0 0 rgba(255, 0, 170, 0); }
+}
+
+.article-content h3 { font-size: 17.5px; margin: 24px 0 10px; color: var(--text-primary); }
+.article-content p { color: var(--text-secondary); font-size: 14.5px; line-height: 1.95; margin-bottom: 14px; text-align: justify; }
+.article-content ul { margin: 0 0 16px 20px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.95; }
+.article-content li { margin-bottom: 6px; }
+.article-content code {
+  background: rgba(0, 245, 255, 0.08);
+  color: var(--accent-cyan);
+  padding: 2px 6px;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.article-end {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ============ 时间线 ============ */
+.timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 34px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent-cyan), rgba(255, 0, 170, 0.55), transparent);
+}
+
+.timeline-item { position: relative; padding: 0 0 36px 26px; }
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -34px; top: 6px;
+  width: 15px; height: 15px;
+  background: var(--bg-primary);
+  border: 2px solid var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
+}
+
+.timeline-item:last-child::before {
+  border-color: var(--accent-magenta);
+  box-shadow: 0 0 16px rgba(255, 0, 170, 0.7);
+  animation: blink 2s ease-in-out infinite;
+}
+
+.timeline-date {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.timeline-card {
+  background: rgba(18, 18, 26, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.1);
+  padding: 20px 24px;
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.timeline-item:hover .timeline-card {
+  border-color: rgba(0, 245, 255, 0.35);
+  transform: translateX(6px);
+  box-shadow: 0 10px 30px rgba(0, 245, 255, 0.06);
+}
+
+.timeline-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; letter-spacing: .5px; }
+.timeline-card p { color: var(--text-muted); font-size: 13.5px; line-height: 1.75; }
+
+/* ============ AI 展示区 ============ */
+.ai-showcase {
+  max-width: 940px;
+  margin: 0 auto;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  background:
+    radial-gradient(circle at 15% 30%, rgba(0, 245, 255, 0.09), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(255, 0, 170, 0.08), transparent 45%),
+    rgba(16, 16, 24, 0.9);
+  padding: 40px 44px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 36px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-showcase::after {
+  content: '';
+  position: absolute; top: 0; left: -40%;
+  width: 30%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.05), transparent);
+  transform: skewX(-18deg);
+  animation: showSweep 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes showSweep {
+  0% { left: -40%; }
+  60%, 100% { left: 130%; }
+}
+
+.ai-orb-wrap { display: flex; justify-content: center; align-items: center; }
+
+.ai-orb {
+  width: 158px; height: 158px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle at 35% 30%, rgba(0, 245, 255, 0.95), rgba(139, 92, 246, 0.35) 48%, rgba(10, 10, 15, 0.1) 72%);
+  box-shadow: 0 0 60px rgba(0, 245, 255, 0.3), inset 0 0 34px rgba(255, 0, 170, 0.22);
+  animation: orbFloat 5s ease-in-out infinite;
+}
+
+.ai-orb::before, .ai-orb::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ai-orb::before {
+  inset: -16px;
+  border: 1px dashed rgba(0, 245, 255, 0.4);
+  animation: spin 18s linear infinite;
+}
+
+.ai-orb::after {
+  inset: -28px;
+  border: 1px solid rgba(255, 0, 170, 0.22);
+  animation: spin 26s linear infinite reverse;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ai-showcase-info h3 { font-size: 21px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+.ai-showcase-info > p { color: var(--text-muted); font-size: 13.5px; line-height: 1.8; margin-bottom: 18px; }
+
+.ai-caps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+
+.ai-caps span {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 245, 255, 0.22);
+  background: rgba(0, 245, 255, 0.04);
+  padding: 4px 10px;
+  letter-spacing: 1px;
+}
+
+.ai-samples {
+  display: flex; flex-wrap: wrap; gap: 9px;
+  margin: 0 0 22px;
+}
+
+.ai-sample {
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.ai-sample:hover { color: var(--accent-magenta); border-color: rgba(255, 0, 170, 0.45); }
+
+.ai-note {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-top: 14px;
+}
+
+/* ============ AI 聊天窗口 ============ */
+.ai-launcher {
+  position: fixed;
+  right: 26px; bottom: 26px;
+  z-index: 1950;
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.14), rgba(255, 0, 170, 0.14));
+  border: 1px solid rgba(0, 245, 255, 0.45);
+  color: var(--accent-cyan);
+  font-family: 'Orbitron', 'Bahnschrift', 'Arial Black', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 28px rgba(0, 245, 255, 0.22);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.ai-launcher:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(0, 245, 255, 0.35); }
+
+.ai-launcher .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #7ef7c1;
+  box-shadow: 0 0 10px #7ef7c1;
+  animation: blink 2s ease-in-out infinite;
+}
+
+.ai-chat {
+  position: fixed;
+  right: 26px; bottom: 90px;
+  width: 380px;
+  height: min(600px, calc(100vh - 128px));
+  z-index: 1940;
+  background: rgba(10, 10, 16, 0.97);
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 245, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(.98);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.ai-chat.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+
+.ai-chat-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.12);
+  background: rgba(0, 245, 255, 0.03);
+}
+
+.ai-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', 'Bahnschrift', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #041018;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.ai-chat-title { flex: 1; }
+.ai-chat-title h3 { font-size: 13.5px; font-weight: 700; letter-spacing: 1px; }
+.ai-chat-title span {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 10.5px;
+  color: #7ef7c1;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  letter-spacing: .5px;
+}
+
+.ai-chat-title span i {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #7ef7c1;
+  box-shadow: 0 0 8px #7ef7c1;
+  display: inline-block;
+}
+
+.ai-close {
+  background: none; border: none;
+  color: var(--text-secondary);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  transition: color .2s ease;
+}
+
+.ai-close:hover { color: var(--accent-magenta); }
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  scrollbar-width: thin;
+}
+
+.ai-messages::-webkit-scrollbar { width: 4px; }
+.ai-messages::-webkit-scrollbar-thumb { background: rgba(0, 245, 255, 0.25); border-radius: 2px; }
+
+.ai-msg { display: flex; gap: 9px; max-width: 100%; }
+
+.ai-msg .who {
+  display: block;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.ai-msg .bubble {
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 10px;
+  max-width: 270px;
+  word-break: break-word;
+}
+
+.ai-msg.bot .bubble {
+  background: rgba(0, 245, 255, 0.06);
+  border: 1px solid rgba(0, 245, 255, 0.14);
+  color: var(--text-primary);
+  border-top-left-radius: 2px;
+}
+
+.ai-msg.user { justify-content: flex-end; }
+
+.ai-msg.user .bubble {
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.16), rgba(139, 92, 246, 0.16));
+  border: 1px solid rgba(0, 245, 255, 0.24);
+  color: #ffffff;
+  border-top-right-radius: 2px;
+}
+
+.ai-msg.user .who { text-align: right; }
+
+.ai-meta-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', 'Bahnschrift', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: #041018;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  margin-top: 15px;
+}
+
+.typing { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
+
+.typing i {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  animation: typingBounce 1s ease-in-out infinite;
+}
+
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.ai-chips {
+  display: flex; gap: 7px; flex-wrap: wrap;
+  padding: 8px 16px 0;
+}
+
+.ai-chip {
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.ai-chip:hover { color: var(--accent-cyan); border-color: rgba(0, 245, 255, 0.4); }
+
+.ai-input-row {
+  display: flex; gap: 9px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(0, 245, 255, 0.12);
+}
+
+.ai-input-row input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none;
+  color: var(--text-primary);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  transition: border-color .2s ease;
+}
+
+.ai-input-row input:focus { border-color: rgba(0, 245, 255, 0.5); }
+
+.ai-send {
+  padding: 9px 16px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  color: #041018;
+  border: none;
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+
+.ai-send:hover { filter: brightness(1.15); }
+
+/* ============ 联系 ============ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+.contact-card {
+  background: rgba(18, 18, 26, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+  padding: 30px 22px;
+  text-align: center;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 245, 255, 0.4);
+  box-shadow: var(--glow-cyan);
+}
+
+.contact-icon { font-size: 28px; margin-bottom: 12px; }
+
+.contact-card h4 {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.contact-value { font-size: 14.5px; color: var(--text-primary); letter-spacing: 1px; word-break: break-all; }
+.contact-value.cyan { color: var(--accent-cyan); }
+
+.contact-actions { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+
+/* ============ 页脚 ============ */
+footer {
+  border-top: 1px solid rgba(0, 245, 255, 0.08);
+  padding: 32px 60px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  letter-spacing: 1.5px;
+}
+
+footer .footer-name { color: var(--accent-cyan); font-weight: 600; }
+footer .footer-dot { margin: 0 9px; color: var(--text-muted); }
+
+/* ============ 响应式 ============ */
+@media (max-height: 820px) and (min-width: 901px) {
+  .hero { padding: 104px 60px 48px; }
+  .hero-title { font-size: clamp(38px, 4.8vw, 58px); }
+  .hero-desc { margin-bottom: 24px; }
+  .hero-buttons { margin-bottom: 30px; }
+  .terminal { min-height: 380px; }
+  .terminal-body { max-height: 280px; }
+  .scroll-hint { display: none; }
+}
+
+@media (max-width: 1180px) {
+  .nav-links { gap: 20px; }
+  .hero-content { gap: 40px; }
+  .skills-grid, .projects-grid, .blog-grid, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    position: fixed;
+    top: 0; right: 0;
+    height: 100vh;
+    width: min(320px, 80vw);
+    background: rgba(10, 10, 15, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    flex-direction: column;
+    padding: 110px 40px;
+    gap: 24px;
+    border-left: 1px solid rgba(0, 245, 255, 0.15);
+    transform: translateX(100%);
+    transition: transform .35s ease;
+    z-index: 1001;
+  }
+
+  .nav-links.open { transform: translateX(0); }
+  .nav-links a { font-size: 18px; }
+
+  .hero { padding: 112px 24px 70px; }
+  .hero-content { grid-template-columns: 1fr; gap: 52px; }
+  .hero-text { order: 1; }
+  .terminal-wrap { order: 0; }
+  .terminal { min-height: 360px; }
+  .terminal-body { max-height: 270px; }
+  .hero-desc { font-size: 15px; }
+  .stats-bar { gap: 32px; }
+  .stat-item + .stat-item::before { left: -16px; }
+  .stat-number { font-size: 30px; }
+
+  .section { padding: 78px 24px; }
+  .skills-grid, .projects-grid, .blog-grid, .contact-grid { grid-template-columns: 1fr; }
+  .project-card p { min-height: 0; }
+  .scroll-hint { display: none; }
+  footer { padding: 26px 24px; }
+  .ai-showcase { grid-template-columns: 1fr; padding: 30px 24px; text-align: center; }
+  .ai-orb { width: 128px; height: 128px; }
+  .ai-caps, .ai-samples { justify-content: center; }
+  .blog-toolbar { flex-direction: column; align-items: flex-start; }
+  .blog-search { width: 100%; }
+  .blog-search input { width: 100%; }
+  .article-modal { padding: 34px 24px; max-height: 88vh; }
+
+  .ai-chat {
+    right: 12px; left: 12px;
+    width: auto;
+    bottom: 84px;
+    height: min(72vh, 580px);
+  }
+  .ai-launcher { right: 16px; bottom: 16px; padding: 12px 17px; }
+}
+
+@media (max-width: 520px) {
+  .hero-title { font-size: 40px; }
+  .hero-title .line1 { font-size: .42em; letter-spacing: 4px; }
+  .hero-badge { font-size: 12px; letter-spacing: 1px; padding: 7px 14px; }
+  .hero-buttons .btn { padding: 11px 24px; font-size: 13.5px; }
+  .stats-bar { gap: 24px; }
+  .stat-number { font-size: 26px; }
+  .stat-label { font-size: 10.5px; letter-spacing: 2px; }
+  .section-title { letter-spacing: 1px; }
+  .timeline { padding-left: 26px; }
+  .timeline-item { padding-left: 19px; }
+  .timeline-item::before { left: -26px; }
+  .glitch::before, .glitch::after { display: none; }
+  .filter-chip { padding: 6px 11px; font-size: 10.5px; }
+  .ai-messages .bubble { max-width: 230px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+<div class="grid-overlay"></div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<nav id="navbar">
+  <a href="#home" class="logo">WEIYUFEI</a>
+  <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">主页</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#projects">项目</a></li>
+    <li><a href="#blog">博客</a></li>
+    <li><a href="#timeline">历程</a></li>
+    <li><a href="#ai">AI问答</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<main class="main-container">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge reveal">
+          <span class="status-dot"></span>
+          <span>25 计应二班 · 计算机应用技术</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          <span class="line1">你好，我是</span><br>
+          <span class="line2 glitch" data-text="魏雨菲">魏雨菲</span>
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          <span class="typewriter" id="typewriter"></span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero-desc reveal">
+          喜欢把想法做成能点开的东西：写页面、连数据库、用 AI 工具解决具体问题。
+          方向很明确——<strong>AI 应用开发</strong>。
+        </p>
+
+        <div class="hero-buttons reveal">
+          <a href="#blog" class="btn">查看博客</a>
+          <button type="button" class="btn btn-secondary" data-open-ai>问问 AI</button>
+        </div>
+
+        <div class="stats-bar reveal">
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="6">6</span></div>
+            <div class="stat-label">技能标签</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="3">3</span></div>
+            <div class="stat-label">实践项目</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="counter" data-target="1">1</span></div>
+            <div class="stat-label">明确目标</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-wrap reveal">
+        <div class="terminal" id="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dots"><i></i><i></i><i></i></span>
+            <span class="terminal-title">wyf@tianxi:~</span>
+            <span class="terminal-status">ONLINE</span>
+          </div>
+          <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
+          <form class="terminal-input-row" id="terminalForm">
+            <span class="prompt-sign">$</span>
+            <input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="初始化中…" disabled aria-label="终端命令输入">
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="mouse"><div class="wheel"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 技能 ============ -->
+  <section class="section" id="skills">
+    <div class="section-header reveal">
+      <span class="section-tag">// 技能矩阵</span>
+      <h2 class="section-title">正在点的<span class="hl">技能树</span></h2>
+      <p class="section-subtitle">百分比是自我评估，代表投入程度，不代表水平上限</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon">🧩</span>
+          <h3>HTML5 / CSS3</h3>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
+        <p class="skill-note">语义化结构、Flex / Grid 布局、响应式适配。</p>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon">⚡</span>
+          <h3>JavaScript</h3>
+          <span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+        <p class="skill-note">DOM 操作、事件处理、基础动效与交互逻辑。</p>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon">🗄️</span>
+          <h3>MySQL 数据库</h3>
+          <span class="skill-pct">72%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" data-level="72"></div></div>
+        <p class="skill-note">建库建表、增删改查、基础约束与查询。</p>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon">🐍</span>
+          <h3>Python</h3>
+          <span class="skill-pct">70%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+        <p class="skill-note">语法基础、流程控制、常用数据结构。</p>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon">📊</span>
+          <h3>办公软件</h3>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
+        <p class="skill-note">Word / Excel / PowerPoint，报告排版与演示。</p>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <span class="skill-icon">🤖</span>
+          <h3>AI 工具应用</h3>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
+        <p class="skill-note">提示词设计、AI 辅助开发与学习效率工具。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 项目 ============ -->
+  <section class="section" id="projects">
+    <div class="section-header reveal">
+      <span class="section-tag">// 项目作品</span>
+      <h2 class="section-title">做出来的<span class="hl">东西</span></h2>
+      <p class="section-subtitle">不以数量取胜，先把每一个做扎实</p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <span class="num">01</span>
+        <span class="project-status">● 持续迭代</span>
+        <h3>个人主页 V2 · 本站</h3>
+        <p>赛博朋克风单页：粒子背景、故障字、打字机、可输入命令的终端，手机端完整适配。</p>
+        <div class="project-tags">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Canvas</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="num">02</span>
+        <span class="project-status purple">● 已上线</span>
+        <h3>学习博客 + AI 问答</h3>
+        <p>文章筛选、搜索、阅读弹窗，内置本地 AI 摘要与问答助手，全部在浏览器端运行。</p>
+        <div class="project-tags">
+          <span>JavaScript</span><span>交互设计</span><span>AI</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="num">03</span>
+        <span class="project-status pink">● 课程练习</span>
+        <h3>学生信息管理</h3>
+        <p>MySQL 建库建表与基础增删改查，理解数据写入与读取的完整链路。</p>
+        <div class="project-tags">
+          <span>MySQL</span><span>SQL</span><span>课程设计</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 博客 ============ -->
+  <section class="section" id="blog">
+    <div class="section-header reveal">
+      <span class="section-tag">// 技术分享</span>
+      <h2 class="section-title">学习<span class="hl">博客</span></h2>
+      <p class="section-subtitle">记录学习过程，分享踩坑心得；每篇文章都带着一份本地 AI 摘要</p>
+    </div>
+
+    <div class="blog-toolbar reveal">
+      <div class="blog-filters" id="blogFilters">
+        <button type="button" class="filter-chip active" data-tag="全部">全部</button>
+        <button type="button" class="filter-chip" data-tag="AI学习">AI学习</button>
+        <button type="button" class="filter-chip" data-tag="前端">前端</button>
+        <button type="button" class="filter-chip" data-tag="数据库">数据库</button>
+        <button type="button" class="filter-chip" data-tag="AI工具">AI工具</button>
+        <button type="button" class="filter-chip" data-tag="成长">成长</button>
+      </div>
+      <label class="blog-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+        </svg>
+        <input type="search" id="blogSearch" placeholder="搜索文章标题、标签…" aria-label="搜索博客文章">
+      </label>
+    </div>
+
+    <div class="blog-count" id="blogCount">共 6 篇</div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </section>
+
+  <!-- ============ 历程 ============ -->
+  <section class="section" id="timeline">
+    <div class="section-header reveal">
+      <span class="section-tag">// 个人历程</span>
+      <h2 class="section-title">三段<span class="hl">进度</span></h2>
+      <p class="section-subtitle">不写履历，只记方向</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2025</div>
+        <div class="timeline-card">
+          <h3>入学 · 从网页开始</h3>
+          <p>开始系统学习计算机应用技术，先啃 HTML/CSS，把第一张页面做出来。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">现在</div>
+        <div class="timeline-card">
+          <h3>在学 · 补基础</h3>
+          <p>前端、数据库、Python 同步推进，习惯用 AI 辅助学习和查错。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">未来</div>
+        <div class="timeline-card">
+          <h3>目标 · AI 应用开发</h3>
+          <p>把手上的项目做扎实，再走向真实的 AI 应用开发岗位。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI 问答 ============ -->
+  <section class="section" id="ai">
+    <div class="section-header reveal">
+      <span class="section-tag">// 内置智能体</span>
+      <h2 class="section-title">和我的 <span class="hl">AI 助手</span> 聊聊</h2>
+      <p class="section-subtitle">关于这个站点、技能、项目和博客，都可以直接提问</p>
+    </div>
+
+    <div class="ai-showcase reveal">
+      <div class="ai-orb-wrap" aria-hidden="true">
+        <div class="ai-orb"></div>
+      </div>
+      <div class="ai-showcase-info">
+        <h3>YUFI-01 · 本地 AI 助手</h3>
+        <p>
+          内置在页面里的问答助手，用关键词匹配本地知识库作答。不联网、不上传数据，
+          打开就能问。右下角的按钮随时可以唤起它。
+        </p>
+        <div class="ai-caps">
+          <span>站点导览</span>
+          <span>技能问答</span>
+          <span>博客推荐</span>
+          <span>学习建议</span>
+        </div>
+        <div class="ai-samples">
+          <button type="button" class="ai-sample" data-ask="介绍一下你自己">介绍一下你自己</button>
+          <button type="button" class="ai-sample" data-ask="你会什么技能">你会什么技能</button>
+          <button type="button" class="ai-sample" data-ask="推荐一篇博客">推荐一篇博客</button>
+          <button type="button" class="ai-sample" data-ask="这个网站怎么做的">这个网站怎么做的</button>
+        </div>
+        <button type="button" class="btn" data-open-ai>启动 AI 助手</button>
+        <p class="ai-note">LOCAL KNOWLEDGE BASE · 无需联网 · 不上传数据</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 联系 ============ -->
+  <section class="section" id="contact">
+    <div class="section-header reveal">
+      <span class="section-tag">// 联系方式</span>
+      <h2 class="section-title">联系<span class="hl">我</span></h2>
+      <p class="section-subtitle">交流学习经验、项目想法，或者只是打个招呼</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-icon">🏫</div>
+        <h4>所在班级</h4>
+        <div class="contact-value">25 计应二班</div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-icon">📧</div>
+        <h4>邮箱</h4>
+        <div class="contact-value cyan">weiyufei@example.com</div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-icon">🎯</div>
+        <h4>目标方向</h4>
+        <div class="contact-value">AI 应用开发</div>
+      </div>
+    </div>
+
+    <div class="contact-actions reveal">
+      <a href="mailto:weiyufei@example.com" class="btn">发送邮件</a>
+      <button type="button" class="btn btn-secondary" data-open-ai>问问 AI</button>
+      <a href="#home" class="btn btn-ghost">回到顶部</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="footer-name">© 2026 魏雨菲</span>
+  <span class="footer-dot">·</span>25 计应二班
+  <span class="footer-dot">·</span>计算机应用技术
+  <span class="footer-dot">·</span>AI 应用开发方向
+  <span class="footer-dot">·</span>All Rights Reserved
+</footer>
+
+<!-- ============ 文章弹窗 ============ -->
+<div class="article-overlay" id="articleOverlay" aria-hidden="true">
+  <div class="article-modal" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
+    <button type="button" class="article-close" id="articleClose" aria-label="关闭文章">×</button>
+    <div class="article-kicker" id="articleKicker"></div>
+    <h2 class="article-title" id="articleTitle"></h2>
+    <div class="article-meta" id="articleMeta"></div>
+    <div class="ai-summary" id="articleSummaryBox">
+      <span class="label">✦ AI 摘要 · 本地生成</span>
+      <p id="articleSummary"></p>
+    </div>
+    <div class="article-content" id="articleContent"></div>
+    <div class="article-end">EOF · 感谢阅读</div>
+  </div>
+</div>
+
+<!-- ============ AI 聊天窗口 ============ -->
+<button type="button" class="ai-launcher" id="aiLauncher" aria-label="打开 AI 助手" aria-expanded="false">
+  <span class="dot"></span>
+  <span>AI 助手</span>
+</button>
+
+<div class="ai-chat" id="aiChat" aria-hidden="true">
+  <div class="ai-chat-header">
+    <div class="ai-avatar">AI</div>
+    <div class="ai-chat-title">
+      <h3>YUFI-01 学习助手</h3>
+      <span><i></i>本地知识库 · 在线</span>
+    </div>
+    <button type="button" class="ai-close" id="aiClose" aria-label="关闭 AI 助手">×</button>
+  </div>
+  <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+  <div class="ai-chips" id="aiChips">
+    <button type="button" class="ai-chip" data-ask="介绍一下你自己">介绍一下你自己</button>
+    <button type="button" class="ai-chip" data-ask="你会什么技能">会什么技能</button>
+    <button type="button" class="ai-chip" data-ask="推荐一篇博客">推荐博客</button>
+    <button type="button" class="ai-chip" data-ask="这个网站怎么做的">网站怎么做</button>
+    <button type="button" class="ai-chip" data-ask="怎么联系你">怎么联系</button>
+  </div>
+  <form class="ai-input-row" id="aiForm">
+    <input type="text" id="aiInput" placeholder="问我任何关于这个站点的问题…" autocomplete="off" aria-label="向 AI 助手提问">
+    <button type="submit" class="ai-send">发送</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 工具 ================= */
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function inViewport(el, buffer) {
+    var rect = el.getBoundingClientRect();
+    var limit = window.innerHeight + (buffer == null ? 140 : buffer);
+    return rect.top < limit;
+  }
+
+  var isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ================= 粒子星网 ================= */
+  var canvas = document.getElementById('particles-canvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var mouse = { x: null, y: null };
+  var W = 0, H = 0;
+  var LINK_DIST = 130;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    var count = Math.min(85, Math.floor((W * H) / 19000));
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.6,
+        hue: Math.random() > 0.75 ? 'magenta' : 'cyan'
+      });
+    }
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j;
+
+    for (i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20;
+      if (p.y > H + 20) p.y = -20;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.hue === 'cyan' ? 'rgba(0, 245, 255, 0.65)' : 'rgba(255, 0, 170, 0.55)';
+      ctx.fill();
+    }
+
+    for (i = 0; i < particles.length; i++) {
+      for (j = i + 1; j < particles.length; j++) {
+        var dx = particles[i].x - particles[j].x;
+        var dy = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < LINK_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = 'rgba(0, 245, 255, ' + (0.12 * (1 - dist / LINK_DIST)) + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (mouse.x !== null) {
+      for (i = 0; i < particles.length; i++) {
+        var mdx = particles[i].x - mouse.x;
+        var mdy = particles[i].y - mouse.y;
+        var mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < 170) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = 'rgba(255, 0, 170, ' + (0.26 * (1 - mdist / 170)) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(drawParticles);
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener('mouseout', function () {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  resize();
+  drawParticles();
+
+  /* ================= 自定义光标 ================= */
+  if (isFinePointer) {
+    var cursor = document.getElementById('cursor');
+    var dot = document.getElementById('cursorDot');
+    var cx = -100, cy = -100, tx = -100, ty = -100;
+
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX;
+      ty = e.clientY;
+      dot.style.left = tx + 'px';
+      dot.style.top = ty + 'px';
+    });
+
+    (function loopCursor() {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      cursor.style.left = cx + 'px';
+      cursor.style.top = cy + 'px';
+      requestAnimationFrame(loopCursor);
+    })();
+
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('a, button, .skill-card, .project-card, .blog-card, .contact-card, .timeline-card, .terminal')) {
+        cursor.classList.add('hover');
+      }
+    });
+
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest('a, button, .skill-card, .project-card, .blog-card, .contact-card, .timeline-card, .terminal')) {
+        cursor.classList.remove('hover');
+      }
+    });
+  }
+
+  /* ================= 导航 ================= */
+  var navbar = document.getElementById('navbar');
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  var navAnchors = navLinks.querySelectorAll('a');
+
+  var navSections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+
+  function updateActiveNav() {
+    var marker = window.scrollY + window.innerHeight * 0.35;
+    var current = navSections[0];
+    navSections.forEach(function (section) {
+      if (section.getBoundingClientRect().top + window.scrollY <= marker) current = section;
+    });
+    navAnchors.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    updateActiveNav();
+  });
+  updateActiveNav();
+
+  navToggle.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  navAnchors.forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+
+  /* ================= 打字机 ================= */
+  var phrases = [
+    '25 计应二班 · 计算机应用技术',
+    '正在学习：前端 / 数据库 / AI 工具',
+    '目标：AI 应用开发',
+    '向下滚动，或者问问内置 AI'
+  ];
+  var typeEl = document.getElementById('typewriter');
+  var phraseIndex = 0;
+  var charIndex = 0;
+  var deleting = false;
+
+  function typeLoop() {
+    var current = phrases[phraseIndex];
+    if (!deleting) {
+      typeEl.textContent = current.slice(0, charIndex + 1);
+      charIndex++;
+      if (charIndex === current.length) {
+        deleting = true;
+        setTimeout(typeLoop, 2200);
+        return;
+      }
+      setTimeout(typeLoop, 75);
+    } else {
+      typeEl.textContent = current.slice(0, charIndex - 1);
+      charIndex--;
+      if (charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(typeLoop, 420);
+        return;
+      }
+      setTimeout(typeLoop, 35);
+    }
+  }
+
+  typeLoop();
+
+  /* ================= 滚动显现 ================= */
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+
+  revealEls.forEach(function (el) {
+    if (inViewport(el)) {
+      el.classList.add('visible');
+      revealObserver.unobserve(el);
+    }
+  });
+
+  /* ================= 数字滚动 ================= */
+  var counted = false;
+  var statsBar = document.querySelector('.stats-bar');
+
+  function animateCounters() {
+    if (counted) return;
+    counted = true;
+    document.querySelectorAll('.counter').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var start = null;
+      var duration = 1300;
+      el.textContent = '0';
+
+      function step(ts) {
+        if (!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(step);
+    });
+  }
+
+  if (statsBar) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) animateCounters();
+      });
+    }, { threshold: 0.3 }).observe(statsBar);
+
+    if (inViewport(statsBar)) animateCounters();
+  }
+
+  /* ================= 技能条 ================= */
+  var skillObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(function (fill) {
+          fill.style.width = fill.getAttribute('data-level') + '%';
+        });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.skill-card').forEach(function (card) {
+    skillObserver.observe(card);
+    if (inViewport(card)) {
+      card.querySelectorAll('.skill-fill').forEach(function (fill) {
+        fill.style.width = fill.getAttribute('data-level') + '%';
+      });
+      skillObserver.unobserve(card);
+    }
+  });
+
+  /* ================= 滚动高亮导航 ================= */
+  var sectionIds = ['home', 'skills', 'projects', 'blog', 'timeline', 'ai', 'contact'];
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        navAnchors.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  sectionIds.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  /* ================= Hero 终端 ================= */
+  var terminalBody = document.getElementById('terminalBody');
+  var terminalForm = document.getElementById('terminalForm');
+  var terminalInput = document.getElementById('terminalInput');
+  var terminalBooting = true;
+
+  function addTerminalLine(className, text) {
+    var line = document.createElement('div');
+    line.className = 't-line ' + (className || '');
+    line.textContent = text;
+    terminalBody.appendChild(line);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+    return line;
+  }
+
+  async function typeCommand(text, speed) {
+    var line = document.createElement('div');
+    line.className = 't-line';
+    var prompt = document.createElement('span');
+    prompt.className = 't-prompt';
+    prompt.textContent = '$ ';
+    var cmd = document.createElement('span');
+    cmd.className = 't-cmd';
+    line.appendChild(prompt);
+    line.appendChild(cmd);
+    terminalBody.appendChild(line);
+
+    for (var i = 0; i < text.length; i++) {
+      cmd.textContent += text.charAt(i);
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+      await sleep(speed || 20);
+    }
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+  }
+
+  var bootSequence = [
+    { type: 'cmd', text: 'whoami' },
+    { type: 'out', text: '魏雨菲 · 25 计应二班', cls: '' },
+    { type: 'cmd', text: 'cat focus.txt' },
+    { type: 'out', text: '计算机应用技术 → AI 应用开发', cls: '' },
+    { type: 'cmd', text: './start.sh' },
+    { type: 'out', text: '站点已启动。输入 help 查看可用命令。', cls: 't-ok' }
+  ];
+
+  (async function runBoot() {
+    await sleep(600);
+    for (var i = 0; i < bootSequence.length; i++) {
+      var step = bootSequence[i];
+      if (step.type === 'cmd') {
+        await typeCommand(step.text, 22);
+      } else {
+        addTerminalLine(step.cls, step.text);
+        await sleep(240);
+      }
+    }
+    terminalBooting = false;
+    terminalInput.disabled = false;
+    terminalInput.placeholder = '输入 help 试试…';
+  })();
+
+  var terminalCommands = {
+    help: [
+      { cls: 't-ok', text: '可用命令：' },
+      { cls: 't-dim', text: 'about · skills · projects · blog · ai · contact · date · clear · sudo' }
+    ],
+    whoami: [{ cls: '', text: '魏雨菲 · 25 计应二班 · 计算机应用技术' }],
+    about: [{ cls: '', text: '魏雨菲 · 25 计应二班 · 目标方向 AI 应用开发' }],
+    skills: [{ cls: '', text: 'HTML5/CSS3 · JavaScript · MySQL · Python · 办公软件 · AI 工具' }],
+    projects: [{ cls: '', text: '个人主页 V2 / 学习博客 + AI 问答 / 学生信息管理课程练习' }],
+    blog: [
+      { cls: '', text: '正在打开博客区…' },
+      { cls: 't-dim', text: '共 6 篇学习记录，支持标签筛选与搜索。' }
+    ],
+    ai: [{ cls: '', text: '正在唤起 AI 助手…' }],
+    contact: [{ cls: '', text: '班级：25 计应二班 · 邮箱：weiyufei@example.com' }],
+    sudo: [{ cls: 't-warn', text: '权限不足：你已经是这个站点的主人 :) ' }],
+    hello: [{ cls: '', text: '你好，我是这个站点的终端。输入 help 看看能做什么。' }]
+  };
+
+  terminalForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (terminalBooting) return;
+    var raw = terminalInput.value.trim();
+    if (!raw) return;
+    terminalInput.value = '';
+
+    var line = document.createElement('div');
+    line.className = 't-line';
+    line.innerHTML = '<span class="t-prompt">$</span> <span class="t-cmd">' + escapeHtml(raw) + '</span>';
+    terminalBody.appendChild(line);
+
+    var key = raw.toLowerCase().split(/\s+/)[0];
+
+    if (key === 'clear') {
+      terminalBody.innerHTML = '';
+      return;
+    }
+
+    if (key === 'blog') {
+      document.getElementById('blog').scrollIntoView({ behavior: 'smooth' });
+    }
+    if (key === 'ai') {
+      openAssistant();
+    }
+
+    var outputs = terminalCommands[key];
+    if (key === 'date') {
+      outputs = [{ cls: '', text: new Date().toLocaleString('zh-CN') }];
+    }
+    if (!outputs) {
+      outputs = [{ cls: 't-warn', text: '未知命令：' + raw + '，输入 help 查看可用命令。' }];
+    }
+
+    outputs.forEach(function (o) {
+      addTerminalLine(o.cls, o.text);
+    });
+  });
+
+  terminalBody.addEventListener('click', function () {
+    if (!terminalBooting) terminalInput.focus();
+  });
+
+  /* ================= 博客数据 ================= */
+  var ARTICLES = [
+    {
+      id: 'ai-frontend-route',
+      date: '2026.11.28',
+      emoji: '🧩',
+      title: '用 AI 当学习搭子：我的前端入门路线',
+      tags: ['前端', 'AI学习'],
+      excerpt: '从静态页到整页交互的三步练习法，以及把 AI 当作“解释器”而不是“代写工具”的心得。',
+      readTime: '4 分钟',
+      summary: '先做静态页、再加交互、最后做整页；AI 用来解释报错和检查思路，不直接抄答案。',
+      content:
+        '<p>刚开始学前端的时候，最难受的不是标签记不住，而是不知道下一步该学什么。后来我换了个思路：把“学前端”拆成一个个能看见结果的小目标。</p>' +
+        '<h3>我的做法</h3>' +
+        '<ul>' +
+        '<li>先做静态页：只写 HTML 和 CSS，把布局和间距调顺；</li>' +
+        '<li>再加交互：用 JavaScript 做按钮、菜单、滚动效果；</li>' +
+        '<li>最后做整页：从设计到适配手机，完整走一遍。</li>' +
+        '</ul>' +
+        '<p>遇到报错时，我会把错误信息、相关代码和预期效果一起丢给 AI，让它解释原因，而不是直接给我最终代码。看懂之后自己再改一遍，印象会深很多。</p>' +
+        '<p>本站的赛博朋克主页就是这一路线的练习成果。它不完美，但每一处效果我都能说清楚是怎么来的。</p>'
+    },
+    {
+      id: 'mysql-first-db',
+      date: '2026.11.09',
+      emoji: '🗄️',
+      title: '第一次把数据写进 MySQL：建库建表复盘',
+      tags: ['数据库'],
+      excerpt: '建库建表最常见的三类问题与两个防返工习惯，适合刚接触 MySQL 的同学。',
+      readTime: '5 分钟',
+      summary: '字段长度、字符集与提交习惯是新手最容易踩的三个坑；先画结构再写 SQL 能省下大量返工。',
+      content:
+        '<p>第一次上数据库课，我以为建表就是“把字段列出来”。真正动手才发现，字段类型、长度、主键和约束，每一项都会影响后面能不能顺利写入。</p>' +
+        '<h3>踩过的几个坑</h3>' +
+        '<ul>' +
+        '<li>字段长度太小，中文姓名存不下；</li>' +
+        '<li>字符集不统一，查询结果出现乱码；</li>' +
+        '<li>改完表结构忘记提交，刷新后以为代码白写了。</li>' +
+        '</ul>' +
+        '<p>后来养成了两个习惯：先画表结构再写 SQL；所有命名统一用小写加下划线。看起来慢，实际上省了很多返工。</p>' +
+        '<p>下一步想把索引和常用查询优化补上，让自己的课程设计不再只是“能跑”。</p>'
+    },
+    {
+      id: 'cyber-homepage-details',
+      date: '2026.10.21',
+      emoji: '⚡',
+      title: '赛博朋克主页的 5 个交互细节',
+      tags: ['前端'],
+      excerpt: '五个真正提升体验的交互细节，以及移动端适配中最容易被忽略的两点。',
+      readTime: '4 分钟',
+      summary: '粒子、故障字、打字机、滚动显隐与可交互终端；移动端关闭自定义光标并减少粒子数量。',
+      content:
+        '<p>做这个主页时，我给自己定了一个原则：交互要服务于内容，而不是为了炫技。最后保留下来的细节大概有五个。</p>' +
+        '<ul>' +
+        '<li>粒子背景：让页面有“在线”的感觉，手机端自动减少数量；</li>' +
+        '<li>故障字标题：只在很短的时间偏移，不干扰阅读；</li>' +
+        '<li>打字机副标题：循环展示身份与方向；</li>' +
+        '<li>滚动显隐：内容进入视口再出现，节奏更舒服；</li>' +
+        '<li>可交互终端：访客可以输入命令探索这个站点。</li>' +
+        '</ul>' +
+        '<p>还有一个容易被忽略的点：移动端关闭自定义光标，抽屉菜单打开时锁定页面滚动。这些细节不显眼，但决定了页面好不好用。</p>'
+    },
+    {
+      id: 'prompt-not-magic',
+      date: '2026.09.30',
+      emoji: '🤖',
+      title: '提示词不是咒语：和 AI 协作的三条心得',
+      tags: ['AI工具'],
+      excerpt: '上下文、约束与验证，比所谓的“万能提示词模板”更重要。',
+      readTime: '3 分钟',
+      summary: '给上下文、给约束、让 AI 先提问，并始终自己验证输出，尤其是数据和权限相关代码。',
+      content:
+        '<p>用 AI 写代码，最容易犯的错是只说一句“帮我写个页面”。得到的结果往往能跑，却不一定是你想要的。</p>' +
+        '<h3>三条心得</h3>' +
+        '<ul>' +
+        '<li>给上下文：说清楚技术栈、目标用户和已有代码；</li>' +
+        '<li>给约束：明确不要什么，比如不引入框架、不写内联样式；</li>' +
+        '<li>让 AI 先提问：需求不清楚时，先让它列出需要确认的点。</li>' +
+        '</ul>' +
+        '<p>最重要的是验证。AI 给的代码要自己跑一遍、读一遍，尤其是涉及数据和权限的部分，不能直接上线。</p>'
+    },
+    {
+      id: 'from-html-to-ai',
+      date: '2026.08.16',
+      emoji: '🧭',
+      title: '从 HTML 到 AI 应用：方向是怎么定下来的',
+      tags: ['成长'],
+      excerpt: '从“把页面做出来”的确定感出发，解释为什么选择 AI 应用开发作为方向。',
+      readTime: '4 分钟',
+      summary: '比起训练模型，更想做的是把模型能力接进具体产品；方向先走起来，再不断校准。',
+      content:
+        '<p>刚入学时，我对“计算机应用技术”的理解很模糊：好像什么都要学，又好像什么都不精。真正让我找到方向的，是一次次把页面做出来的过程。</p>' +
+        '<p>我喜欢那种“代码变成能点开的东西”的确定感。后来接触 AI 工具，发现它可以显著加快这个过程：查文档、解释报错、生成初稿。于是我给自己定了一个方向——AI 应用开发：不一定要训练模型，但要把模型能力接进具体的产品和页面里。</p>' +
+        '<p>现在的节奏很简单：补基础、做小项目、把过程写下来。方向不一定一次就对，但可以先走起来。</p>'
+    },
+    {
+      id: 'ai-reading-notes',
+      date: '2026.07.05',
+      emoji: '📖',
+      title: '用 AI 做读书笔记：从摘抄到结构化',
+      tags: ['AI学习'],
+      excerpt: '一套“自己读—AI 结构化—自己复盘”的流程，以及引用核对的提醒。',
+      readTime: '3 分钟',
+      summary: '三步流程：自己读并标记、让 AI 按模板整理、最后自己复盘；AI 会编造引用，必须回原文核对。',
+      content:
+        '<p>读书笔记最容易变成“摘抄搬运”。我的做法是用 AI 帮我做结构化，但保留自己的判断。</p>' +
+        '<h3>三步流程</h3>' +
+        '<ul>' +
+        '<li>先自己读，划出真正有感觉的句子；</li>' +
+        '<li>把摘抄丢给 AI，让它按“观点 / 论据 / 例子 / 疑问”整理；</li>' +
+        '<li>最后自己写一段复盘，回答“这和我有什么关系”。</li>' +
+        '</ul>' +
+        '<p>需要提醒的是：AI 会编造引用。凡是准备写进文章的观点，我都会回到原文核对一遍。工具可以加速整理，但不能代替阅读。</p>'
+    }
+  ];
+
+  /* ================= 博客渲染与交互 ================= */
+  var blogGrid = document.getElementById('blogGrid');
+  var blogCount = document.getElementById('blogCount');
+  var blogSearch = document.getElementById('blogSearch');
+  var blogFilters = document.getElementById('blogFilters');
+  var activeTag = '全部';
+
+  function articleCard(a) {
+    return '' +
+      '<article class="blog-card" data-id="' + a.id + '" tabindex="0" role="button" aria-label="阅读文章：' + a.title + '">' +
+      '  <div class="blog-cover">' +
+      '    <span class="emoji">' + a.emoji + '</span>' +
+      '    <span class="blog-date">' + a.date + '</span>' +
+      '  </div>' +
+      '  <div class="blog-body">' +
+      '    <h3 class="blog-title">' + a.title + '</h3>' +
+      '    <p class="blog-excerpt">' + a.excerpt + '</p>' +
+      '    <div class="blog-tags">' + a.tags.map(function (t) { return '<span class="blog-tag">' + t + '</span>'; }).join('') + '</div>' +
+      '    <div class="blog-footer">' +
+      '      <span class="blog-read-time">🕒 ' + a.readTime + '</span>' +
+      '      <div class="blog-actions">' +
+      '        <button type="button" class="link-btn ai" data-action="ai-summary">✦ AI 摘要</button>' +
+      '        <button type="button" class="link-btn" data-action="read">阅读全文 →</button>' +
+      '      </div>' +
+      '    </div>' +
+      '  </div>' +
+      '</article>';
+  }
+
+  function renderBlog() {
+    var q = blogSearch.value.trim().toLowerCase();
+    var list = ARTICLES.filter(function (a) {
+      var tagOk = activeTag === '全部' || a.tags.indexOf(activeTag) !== -1;
+      var haystack = (a.title + ' ' + a.excerpt + ' ' + a.tags.join(' ')).toLowerCase();
+      var searchOk = q === '' || haystack.indexOf(q) !== -1;
+      return tagOk && searchOk;
+    });
+
+    if (list.length === 0) {
+      blogGrid.innerHTML = '<div class="blog-empty">没有找到相关文章，换个关键词试试。</div>';
+    } else {
+      blogGrid.innerHTML = list.map(articleCard).join('');
+    }
+    blogCount.textContent = '共 ' + list.length + ' 篇';
+  }
+
+  blogFilters.addEventListener('click', function (e) {
+    var chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    activeTag = chip.getAttribute('data-tag');
+    blogFilters.querySelectorAll('.filter-chip').forEach(function (c) {
+      c.classList.toggle('active', c === chip);
+    });
+    renderBlog();
+  });
+
+  blogSearch.addEventListener('input', renderBlog);
+
+  blogGrid.addEventListener('click', function (e) {
+    var card = e.target.closest('.blog-card');
+    if (!card) return;
+    var actionBtn = e.target.closest('[data-action]');
+    var action = actionBtn ? actionBtn.getAttribute('data-action') : 'read';
+    openArticle(card.getAttribute('data-id'), action === 'ai-summary');
+  });
+
+  blogGrid.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.blog-card');
+    if (!card) return;
+    e.preventDefault();
+    openArticle(card.getAttribute('data-id'), false);
+  });
+
+  /* ================= 文章弹窗 ================= */
+  var articleOverlay = document.getElementById('articleOverlay');
+  var articleClose = document.getElementById('articleClose');
+  var articleKicker = document.getElementById('articleKicker');
+  var articleTitle = document.getElementById('articleTitle');
+  var articleMeta = document.getElementById('articleMeta');
+  var articleSummary = document.getElementById('articleSummary');
+  var articleSummaryBox = document.getElementById('articleSummaryBox');
+  var articleContent = document.getElementById('articleContent');
+  var summaryTimer = null;
+  var lastFocused = null;
+
+  function typeSummary(text) {
+    articleSummary.textContent = '';
+    var i = 0;
+    if (summaryTimer) clearInterval(summaryTimer);
+    summaryTimer = setInterval(function () {
+      articleSummary.textContent = text.slice(0, i + 1);
+      i++;
+      if (i >= text.length) {
+        clearInterval(summaryTimer);
+        summaryTimer = null;
+      }
+    }, 24);
+  }
+
+  function openArticle(id, aiMode) {
+    var article = ARTICLES.filter(function (a) { return a.id === id; })[0];
+    if (!article) return;
+
+    lastFocused = document.activeElement;
+    articleKicker.textContent = '// ' + article.date + ' · ' + article.readTime + '阅读';
+    articleTitle.textContent = article.title;
+    articleMeta.innerHTML = article.tags.map(function (t) {
+      return '<span>#' + t + '</span>';
+    }).join('') + '<span>作者：魏雨菲</span>';
+    articleContent.innerHTML = article.content;
+    articleSummary.textContent = article.summary;
+    articleSummaryBox.classList.remove('flash');
+
+    articleOverlay.classList.add('open');
+    articleOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    articleClose.focus();
+
+    if (aiMode) {
+      articleOverlay.querySelector('.article-modal').scrollTop = 0;
+      typeSummary(article.summary);
+      articleSummaryBox.classList.add('flash');
+    }
+  }
+
+  function closeArticle() {
+    articleOverlay.classList.remove('open');
+    articleOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = aiChat.classList.contains('open') ? 'hidden' : '';
+    if (summaryTimer) {
+      clearInterval(summaryTimer);
+      summaryTimer = null;
+    }
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  articleClose.addEventListener('click', closeArticle);
+
+  articleOverlay.addEventListener('click', function (e) {
+    if (e.target === articleOverlay) closeArticle();
+  });
+
+  renderBlog();
+
+  /* ================= 本地 AI 助手 ================= */
+  var AI_KB = [
+    {
+      keywords: ['你好', '您好', '嗨', 'hi', 'hello', '在吗', '哈喽'],
+      answer: '你好，我是 YUFI-01，站点内置的本地 AI 助手。可以问我关于魏雨菲、技能、项目、博客或这个网站的问题。'
+    },
+    {
+      keywords: ['你是谁', '介绍一下你自己', '介绍自己', '自我介绍', '魏雨菲是谁', '关于你', '你是魏雨菲'],
+      answer: '魏雨菲，25 计应二班，计算机应用技术专业。喜欢把想法做成能点开的东西，目前重点在 Web 前端与 AI 工具应用，目标方向是 AI 应用开发。'
+    },
+    {
+      keywords: ['几班', '班级', '年级', '哪个专业', '专业是', '学校', '哪里上学', '25计应'],
+      answer: '25 计应二班，计算机应用技术专业，2025 级。学校是天津城市建设管理职业技术学院。'
+    },
+    {
+      keywords: ['技能', '会什么', '技术栈', 'html', 'css', 'javascript', 'js', 'mysql', '数据库', 'python', '办公软件', 'ai工具', 'ai 工具'],
+      answer: '常练的技术栈：HTML5/CSS3（85%）、JavaScript（70%）、MySQL（72%）、Python（70%）、办公软件（90%）、AI 工具应用（80%）。百分比是自我评估，表示投入程度，不代表水平上限。'
+    },
+    {
+      keywords: ['项目', '作品', '做过什么', '实践', '课程设计'],
+      answer: '站内展示了三个实践：个人主页 V2（本站）、学习博客 + AI 问答组件、学生信息管理课程练习。往下滚动到“项目”板块可以看到具体标签和技术点。'
+    },
+    {
+      keywords: ['博客', '文章', '推荐', '阅读', '写什么'],
+      answer: '博客区有 6 篇学习记录，推荐先看《用 AI 当学习搭子：我的前端入门路线》和《赛博朋克主页的 5 个交互细节》。每篇文章都带一份本地 AI 摘要，点卡片上的“AI 摘要”就能看到。'
+    },
+    {
+      keywords: ['网站', '怎么做的', '技术实现', '框架', '粒子', '终端', '交互', '源码'],
+      answer: '整站用原生 HTML/CSS/JavaScript 手写，没有框架和构建步骤。粒子背景用 Canvas，交互包括打字机、滚动显隐、可输入命令的终端、博客筛选与阅读弹窗。AI 问答是本地关键词匹配，不调用外部接口。'
+    },
+    {
+      keywords: ['ai问答', '你是ai', '助手', '模型', '联网', 'chatgpt', '大模型', '智能体', '怎么实现'],
+      answer: '我是这个站点内置的本地 AI 助手（YUFI-01），用关键词匹配回答预设知识库，不联网、不上传数据。复杂问题可以换成更具体的问法，或者直接看页面上对应的板块。'
+    },
+    {
+      keywords: ['联系', '邮箱', 'email', '微信', '电话', '找到你'],
+      answer: '班级：25 计应二班。邮箱：weiyufei@example.com（占位地址，可以在页面里替换成真实邮箱）。页脚的“联系”板块也有入口。'
+    },
+    {
+      keywords: ['目标', '职业', '未来', '规划', '方向', 'ai应用'],
+      answer: '目标方向是 AI 应用开发：把模型能力接进具体的页面和工具里，而不是只停留在“会用聊天框”。'
+    },
+    {
+      keywords: ['怎么学', '学习建议', '入门', '路线', '先学什么', '学习路线'],
+      answer: '如果是刚入门，我的建议是：先把 HTML/CSS 做熟，能独立完成一个静态页；再学 JavaScript，给页面加交互；同时开始数据库基础；最后把 AI 工具当作加速器，用来解释报错和生成初稿。顺序比速度重要。'
+    },
+    {
+      keywords: ['不足', '短板', '缺点', '水平'],
+      answer: '还在打基础：JavaScript 和数据库都在进阶阶段，复杂项目经验不多。这个站点和博客就是练习记录，后面会继续补。'
+    },
+    {
+      keywords: ['谢谢', '感谢', 'thanks', 'thx'],
+      answer: '不客气，随时来问。'
+    }
+  ];
+
+  var aiLauncher = document.getElementById('aiLauncher');
+  var aiChat = document.getElementById('aiChat');
+  var aiClose = document.getElementById('aiClose');
+  var aiMessages = document.getElementById('aiMessages');
+  var aiForm = document.getElementById('aiForm');
+  var aiInput = document.getElementById('aiInput');
+  var aiChips = document.getElementById('aiChips');
+  var aiGreeted = false;
+  var aiBusy = false;
+
+  function scrollChat() {
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
+  function botBubble(text) {
+    var wrap = document.createElement('div');
+    wrap.className = 'ai-msg bot';
+    wrap.innerHTML =
+      '<div class="ai-meta-avatar">AI</div>' +
+      '<div><span class="who">YUFI-01</span><div class="bubble">' + escapeHtml(text) + '</div></div>';
+    aiMessages.appendChild(wrap);
+    scrollChat();
+    return wrap;
+  }
+
+  function typingBubble() {
+    var wrap = document.createElement('div');
+    wrap.className = 'ai-msg bot';
+    wrap.innerHTML =
+      '<div class="ai-meta-avatar">AI</div>' +
+      '<div><span class="who">YUFI-01</span><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>';
+    aiMessages.appendChild(wrap);
+    scrollChat();
+    return wrap;
+  }
+
+  function userBubble(text) {
+    var wrap = document.createElement('div');
+    wrap.className = 'ai-msg user';
+    wrap.innerHTML =
+      '<div><span class="who">YOU</span><div class="bubble">' + escapeHtml(text) + '</div></div>';
+    aiMessages.appendChild(wrap);
+    scrollChat();
+  }
+
+  function matchAnswer(query) {
+    var q = query.toLowerCase().replace(/\s+/g, ' ').trim();
+    var best = null;
+    var bestScore = 0;
+
+    AI_KB.forEach(function (item) {
+      var score = 0;
+      item.keywords.forEach(function (kw) {
+        var k = kw.toLowerCase();
+        if (q.indexOf(k) !== -1) {
+          score += Math.max(2, Math.min(5, k.replace(/\s/g, '').length));
+        }
+      });
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    });
+
+    if (best) return best.answer;
+    return '这个问题我暂时答不上来。可以试试问我：魏雨菲是谁、会哪些技能、做过什么项目、推荐哪篇博客、这个网站怎么做的，或者怎么联系她。';
+  }
+
+  function sendToAI(text) {
+    var q = String(text || '').trim();
+    if (!q) return;
+    if (aiBusy) return;
+    aiBusy = true;
+    userBubble(q);
+    var typing = typingBubble();
+    var answer = matchAnswer(q);
+
+    setTimeout(function () {
+      typing.remove();
+      botBubble(answer);
+      aiBusy = false;
+    }, 520 + Math.random() * 380);
+  }
+
+  function openAssistant(question) {
+    aiChat.classList.add('open');
+    aiChat.setAttribute('aria-hidden', 'false');
+    aiLauncher.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+
+    if (!aiGreeted) {
+      aiGreeted = true;
+      botBubble('你好，我是 YUFI-01，站点内置的本地 AI 助手。可以问我关于魏雨菲、技能、项目、博客或这个网站的问题。点击下面的快捷问题也可以直接开始。');
+    }
+    if (question) {
+      setTimeout(function () { sendToAI(question); }, 260);
+    }
+    setTimeout(function () { aiInput.focus(); }, 340);
+  }
+
+  function closeAssistant() {
+    aiChat.classList.remove('open');
+    aiChat.setAttribute('aria-hidden', 'true');
+    aiLauncher.setAttribute('aria-expanded', 'false');
+    if (!articleOverlay.classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  aiLauncher.addEventListener('click', function () {
+    if (aiChat.classList.contains('open')) {
+      closeAssistant();
+    } else {
+      openAssistant();
+    }
+  });
+
+  aiClose.addEventListener('click', closeAssistant);
+
+  aiForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = aiInput.value.trim();
+    if (!value) return;
+    aiInput.value = '';
+    sendToAI(value);
+  });
+
+  aiChips.addEventListener('click', function (e) {
+    var chip = e.target.closest('.ai-chip');
+    if (!chip) return;
+    sendToAI(chip.getAttribute('data-ask'));
+  });
+
+  document.querySelectorAll('[data-open-ai]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openAssistant();
+    });
+  });
+
+  document.querySelectorAll('[data-ask]:not(.ai-chip)').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openAssistant(btn.getAttribute('data-ask'));
+    });
+  });
+
+  /* ================= 全局键盘 ================= */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (articleOverlay.classList.contains('open')) {
+        closeArticle();
+      } else if (aiChat.classList.contains('open')) {
+        closeAssistant();
+      } else if (navLinks.classList.contains('open')) {
+        closeMenu();
+      }
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
